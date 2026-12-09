@@ -20,9 +20,21 @@ export const OrderSummaryContainer = styled(Card).attrs({ padded: true })`
 export const BottomContainer = styled.div`
   margin-top: auto;
   border-top: 1px solid var(--ds-color-border-subtle);
+  background: var(--ds-color-surface-card);
+  padding: 8px 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+`
+
+export const TotalAmount = styled(StyledHeading)`
+  inline-size: 3ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: #f8f8f8;
+  color: #c6c6c6;
+  font-variant-numeric: tabular-nums;
 `
 
 export const EmptyMessageContainer = styled(Body).attrs({ type: 'span' })`
