@@ -28,12 +28,7 @@ export const BottomContainer = styled.div`
 `
 
 export const TotalAmount = styled(StyledHeading)`
-  inline-size: 3ch;
-  overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
-  background: #f8f8f8;
-  color: #c6c6c6;
   font-variant-numeric: tabular-nums;
 `
 
