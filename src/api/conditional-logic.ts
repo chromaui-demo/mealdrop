@@ -1,8 +1,7 @@
-/* eslint-disable max-classes-per-file */
 import axios, { AxiosResponse } from 'axios'
 
 import { Restaurant } from '../types'
-import { restaurants as restaurantsMock } from '../stub/restaurants'
+import { restaurantsCompleteData as restaurantsMock } from '../stub/restaurants'
 
 interface BaseApi {
   getRestaurants: () => Promise<Restaurant[]>
@@ -42,7 +41,7 @@ class RestaurantsApi implements BaseApi {
     const { data: restaurant, status } = await apiGet<Restaurant>(`${BASE_URL}?id=${id}`)
 
     if (status === 404) {
-      return Promise.reject({ response: { status: 404 } })
+      throw { response: { status: 404 } }
     }
 
     return restaurant
@@ -67,8 +66,8 @@ class MockedRestaurantsApi implements BaseApi {
   async getRestaurantsByCategory(category: string) {
     return restaurantsMock
       .filter((restaurant) => restaurant.categories?.includes(category.toLowerCase()))
-      .sort((restaurant) => (restaurant.isClosed ? 1 : -1))
-      .sort((restaurant) => (restaurant.isNew ? -1 : 1))
+      .toSorted((restaurant) => (restaurant.isClosed ? 1 : -1))
+      .toSorted((restaurant) => (restaurant.isNew ? -1 : 1))
   }
 }
 

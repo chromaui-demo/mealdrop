@@ -1,11 +1,8 @@
+import { Body, Button, Select, Sidebar } from '@droppy-ui/design-system'
 import styled from 'styled-components'
 
 import { CartItem } from '../../app-state/cart'
-import { toEuro } from '../../helpers'
-import { Button } from '../Button'
-import { Select } from '../forms/Select'
-import { Sidebar } from '../Sidebar'
-import { Body } from '../typography'
+import { toCurrency } from '../../helpers'
 
 const FooterContainer = styled.div`
   display: flex;
@@ -24,7 +21,7 @@ const Footer = ({ onClick, totalPrice }: any) => (
   <FooterContainer>
     <TotalSection>
       <Body type="span">Total</Body>
-      <Body type="span">{toEuro(totalPrice)}</Body>
+      <Body type="span">{toCurrency(totalPrice)}</Body>
     </TotalSection>
     <Button disabled={totalPrice === 0} large onClick={onClick}>
       Checkout
@@ -52,9 +49,14 @@ const ShoppingCartMenuItem = ({ item, onChange }: any) => (
         {item.name}
       </Body>
       <Body>{item.description}</Body>
-      <Body>{toEuro(item.price * item.quantity)}</Body>
+      <Body>{toCurrency(item.price * item.quantity)}</Body>
     </div>
-    <Select value={item.quantity} onChange={onChange} options={[...Array(11).keys()]} />
+    <Select
+      value={item.quantity}
+      onChange={onChange}
+      aria-label={`${item.quantity} times`}
+      options={[...Array.from({ length: 11 }).keys()]}
+    />
   </MenuItemContainer>
 )
 
@@ -79,6 +81,7 @@ export const ShoppingCartMenu = ({
     title="Your order"
     onClose={onClose}
     isOpen={isOpen}
+    container="#modal"
     footer={<Footer onClick={onGoToCheckoutClick} totalPrice={totalPrice} />}
   >
     <div style={{ display: 'grid', gap: '24px' }}>

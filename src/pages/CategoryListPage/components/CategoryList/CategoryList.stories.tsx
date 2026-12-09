@@ -1,17 +1,19 @@
-import { ComponentStory, ComponentMeta } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { categories } from '../../../../stub/categories'
 
 import { CategoryList } from './CategoryList'
 
-export default {
+const meta = {
   title: 'Pages/CategoryListPage/Components/CategoryList',
   component: CategoryList,
-} as ComponentMeta<typeof CategoryList>
+} satisfies Meta<typeof CategoryList>
 
-const Template: ComponentStory<typeof CategoryList> = (args) => <CategoryList {...args} />
+export default meta
+type Story = StoryObj<typeof meta>
 
-export const Default = Template.bind({})
-Default.args = {
-  categories,
+export const Default: Story = {
+  args: {
+    categories,
+  },
 }

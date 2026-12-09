@@ -1,19 +1,27 @@
-import { ComponentStory, ComponentMeta } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import styled, { css } from 'styled-components'
 
-import { Body } from '../typography/Body'
+import { Body, Icon } from '@droppy-ui/design-system'
 
-import { Icon } from './Icon'
-
-const icons = ['arrow-right', 'arrow-left', 'cross', 'cart', 'minus', 'plus', 'moon', 'sun', 'star']
+const icons = [
+  'arrow-right',
+  'arrow-left',
+  'cross',
+  'cart',
+  'minus',
+  'plus',
+  'moon',
+  'sun',
+  'star',
+] as const
 
 const IconContainer = styled.div(
-  ({ theme: { color } }) => css`
+  () => css`
     display: grid;
     gap: 1rem;
     grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
     div {
-      border: 1px solid ${color.primaryText};
+      border: 1px solid var(--ds-color-text-primary);
       border-radius: 8px;
       padding: 2rem 1rem;
       display: flex;
@@ -27,7 +35,7 @@ const IconContainer = styled.div(
   `
 )
 
-export default {
+const meta = {
   title: 'Components/Icon',
   component: Icon,
   argTypes: {
@@ -43,27 +51,31 @@ export default {
       },
     },
   },
-} as ComponentMeta<typeof Icon>
+} satisfies Meta<typeof Icon>
 
-const Template: ComponentStory<typeof Icon> = (args) => <Icon {...args} />
+export default meta
+type Story = StoryObj<typeof meta>
 
-export const AllIcons = () => (
-  <>
-    <IconContainer>
-      {icons.map((icon) => (
-        <div key={icon}>
-          <Icon name={icon} size={24} />
-          <Body type="span" size="XS">
-            {icon}
-          </Body>
-        </div>
-      ))}
-    </IconContainer>
-  </>
-)
+export const AllIcons: StoryObj = {
+  render: () => (
+    <>
+      <IconContainer>
+        {icons.map((icon) => (
+          <div key={icon}>
+            <Icon name={icon} size={24} />
+            <Body type="span" size="XS">
+              {icon}
+            </Body>
+          </div>
+        ))}
+      </IconContainer>
+    </>
+  ),
+}
 
-export const Playground = Template.bind({})
-Playground.args = {
-  name: 'cart',
-  size: 24,
+export const Playground: Story = {
+  args: {
+    name: 'cart',
+    size: 24,
+  },
 }

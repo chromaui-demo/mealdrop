@@ -8,19 +8,26 @@ const config: StorybookConfig = {
     '../src/**/*.stories.@(js|jsx|ts|tsx)',
   ],
   addons: [
-    '@storybook/addon-essentials',
+    '@chromatic-com/storybook',
+    '@storybook/addon-vitest',
     '@storybook/addon-a11y',
+    // TODO: this addon has a bad instrumentation of getConfig.asyncWrapper that should be fixed
+    'storybook-addon-test-codegen',
     '@storybook/addon-designs',
-    '@chromaui/addon-visual-tests',
-    '@storybook/addon-interactions',
+    '@storybook/addon-docs',
+    '@storybook/addon-mcp',
+    'msw-storybook-addon',
   ],
   typescript: {
     reactDocgen: 'react-docgen',
   },
   staticDirs: ['../public'],
   framework: '@storybook/react-vite',
-  docs: {
-    autodocs: 'tag',
+  features: {
+    experimentalCodeExamples: true,
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    // @ts-ignore this exists just doesn't have types
+    experimentalReview: true,
   },
 }
 export default config

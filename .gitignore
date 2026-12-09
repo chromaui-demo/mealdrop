@@ -12,6 +12,7 @@ junit
 
 # production
 /build
+.vite-inspect
 
 # misc
 .DS_Store
@@ -29,12 +30,13 @@ yarn-error.log*
 .netlify
 
 # storybook
-build-storybook.log
-
+*-storybook.log
+storybook-static
 
 # Yarn berry
 /**/.yarn/*
 !/**/.yarn/releases
+!/**/.yarn/patches
 !/**/.yarn/plugins
 !/**/.yarn/sdks
 !/**/.yarn/versions

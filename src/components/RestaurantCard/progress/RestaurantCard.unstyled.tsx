@@ -1,6 +1,4 @@
-import { Badge } from '../../Badge'
-import { Review } from '../../Review'
-import { Body, Heading } from '../../typography'
+import { Badge, Body, Heading, Review } from '@droppy-ui/design-system'
 
 type RestaurantCardProps = {
   name: string
@@ -11,8 +9,6 @@ type RestaurantCardProps = {
   categories?: string[]
   isLoading?: boolean
   isNew?: boolean
-  onClick: () => void
-  className?: string
 }
 
 export const RestaurantCard = ({
@@ -24,8 +20,6 @@ export const RestaurantCard = ({
   isLoading = false,
   categories,
   isNew = false,
-  className,
-  onClick,
 }: RestaurantCardProps) => {
   if (isLoading) {
     return <div>Loading...</div>

@@ -1,8 +1,8 @@
-import { ComponentStory, ComponentMeta } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { Badge } from './Badge'
+import { Badge } from '@droppy-ui/design-system'
 
-export default {
+const meta = {
   title: 'Components/Badge',
   component: Badge,
   parameters: {
@@ -11,11 +11,13 @@ export default {
       url: 'https://www.figma.com/file/XW4Bcjmj3JOILjKmZjjdQd/Mealdrop?node-id=780%3A2938',
     },
   },
-} as ComponentMeta<typeof Badge>
+} satisfies Meta<typeof Badge>
 
-const Template: ComponentStory<typeof Badge> = (args) => <Badge {...args} />
+export default meta
+type Story = StoryObj<typeof meta>
 
-export const Default = Template.bind({})
-Default.args = {
-  text: 'Comfort food',
+export const Default: Story = {
+  args: {
+    text: 'Comfort food',
+  },
 }

@@ -7,15 +7,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v2
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
         with:
           fetch-depth: 0 # Required to retrieve git history
-      - name: Install dependencies
-        run: yarn
-      - name: Publish to Chromatic
-        uses: chromaui/action@v1
+      - name: Use the project's Node.js version
+        uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 # v6.0.0
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+          node-version-file: .nvmrc
+      - name: Install dependencies
+        run: node .yarn/releases/yarn-4.18.0.cjs install --immutable
+      - name: Publish to Chromatic
+        run: node .yarn/releases/yarn-4.18.0.cjs exec chromatic --config-file "$CHROMATIC_CONFIG_FILE" --exit-zero-on-changes
         env:
-          STORYBOOK_FIGMA_ACCESS_TOKEN: ${{ secrets.STORYBOOK_FIGMA_ACCESS_TOKEN }}
+          CHROMATIC_CONFIG_FILE: ${{ startsWith(github.ref_name, 'reuben/mealdrop-review-') && 'chromatic.review-demo.config.json' || 'chromatic.config.json' }}
+          CHROMATIC_PROJECT_TOKEN: ${{ secrets[startsWith(github.ref_name, 'reuben/mealdrop-review-') && 'MEALDROP_REVIEW_DEMO_PROJECT_TOKEN' || 'CHROMATIC_PROJECT_TOKEN'] }}

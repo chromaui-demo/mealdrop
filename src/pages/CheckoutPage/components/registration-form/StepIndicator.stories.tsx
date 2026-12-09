@@ -1,16 +1,19 @@
-import { ComponentStory, ComponentMeta } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { StepIndicator } from './StepIndicator'
 
-export default {
+const meta = {
   title: 'Pages/CheckoutPage/Components/StepIndicator',
   component: StepIndicator,
-} as ComponentMeta<typeof StepIndicator>
+} satisfies Meta<typeof StepIndicator>
 
-const Template: ComponentStory<typeof StepIndicator> = (args) => <StepIndicator {...args} />
-export const Default = Template.bind({})
-Default.args = {
-  title: 'Step',
-  amountOfSteps: 4,
-  currentStep: 1,
+export default meta
+type Story = StoryObj<typeof meta>
+
+export const Default: Story = {
+  args: {
+    title: 'Step',
+    amountOfSteps: 4,
+    currentStep: 1,
+  },
 }
