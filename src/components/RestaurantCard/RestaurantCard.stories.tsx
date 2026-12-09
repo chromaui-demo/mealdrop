@@ -25,6 +25,9 @@ export const Default: Story = {
     ...restaurants[0],
     name: 'Burger Kingdom',
   },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('heading', { name: 'Burger Kingdom' })).toBeVisible()
+  },
 }
 
 export const New: Story = {

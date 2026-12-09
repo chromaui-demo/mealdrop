@@ -21,7 +21,7 @@ const ConstrainedCard = styled(Card)`
 `
 
 const StyledContent = styled.div`
-  padding: 24px;
+  padding: 16px 20px;
   background: var(--ds-color-surface-card);
 `
 

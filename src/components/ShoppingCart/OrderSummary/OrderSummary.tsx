@@ -10,6 +10,7 @@ import {
   BottomContainer,
   CartItemsContainer,
   StyledHeading,
+  TotalAmount,
 } from './OrderSummary.styles'
 
 type OrderSummaryProps = {
@@ -36,9 +37,9 @@ export const OrderSummary = ({ cartItems }: OrderSummaryProps) => {
         </CartItemsContainer>
         <BottomContainer>
           <Body>Total</Body>
-          <StyledHeading level={2} size={4}>
+          <TotalAmount level={2} size={4}>
             {toCurrency(totalPrice)}
-          </StyledHeading>
+          </TotalAmount>
         </BottomContainer>
       </OrderSummaryContainer>
     </>
