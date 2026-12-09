@@ -1,8 +1,8 @@
-import { ComponentStory, ComponentMeta } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { AnimatedIllustration } from './AnimatedIllustration'
 
-export default {
+const meta = {
   title: 'Components/AnimatedIllustration',
   component: AnimatedIllustration,
   parameters: {
@@ -11,19 +11,25 @@ export default {
     chromatic: { delay: 1000 },
   },
   decorators: [
-    (StoryFn) => (
+    (StoryEl) => (
       <div style={{ maxWidth: 400 }}>
-        <StoryFn />
+        <StoryEl />
       </div>
     ),
   ],
-} as ComponentMeta<typeof AnimatedIllustration>
+} satisfies Meta<typeof AnimatedIllustration>
 
-const Template: ComponentStory<typeof AnimatedIllustration> = (args) => (
-  <AnimatedIllustration {...args} />
-)
+export default meta
+type Story = StoryObj<typeof meta>
 
-export const Default = Template.bind({})
-Default.args = {
-  animation: 'Error',
+export const NotFound: Story = {
+  args: {
+    animation: 'NotFound',
+  },
+}
+
+export const Error: Story = {
+  args: {
+    animation: 'Error',
+  },
 }

@@ -1,25 +1,28 @@
-import { ComponentStory, ComponentMeta } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { PageSection } from './PageSection'
+import { PageSection } from '@droppy-ui/design-system'
 
-export default {
+const meta = {
   title: 'Components/PageSection',
   component: PageSection,
   parameters: {
     layout: 'fullscreen',
   },
-} as ComponentMeta<typeof PageSection>
+} satisfies Meta<typeof PageSection>
 
-const Template: ComponentStory<typeof PageSection> = (args) => <PageSection {...args} />
+export default meta
+type Story = StoryObj<typeof meta>
 
-export const Default = Template.bind({})
-Default.args = {
-  title: 'Asian',
-  children: <h1>Hello Dummy Content</h1>,
+export const Default: Story = {
+  args: {
+    title: 'Asian',
+    children: <h1>Hello Dummy Content</h1>,
+  },
 }
 
-export const WithButtons = Template.bind({})
-WithButtons.args = {
-  ...Default.args,
-  title: 'Asian',
+export const WithButtons: Story = {
+  args: {
+    ...Default.args,
+    title: 'Asian',
+  },
 }

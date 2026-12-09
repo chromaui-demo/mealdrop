@@ -1,12 +1,10 @@
-import { Story, Meta } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useEffect, useState } from 'react'
+import { fn } from 'storybook/test'
 
-import { Button } from '../Button'
-import { Body } from '../typography'
+import { Body, Button, Modal } from '@droppy-ui/design-system'
 
-import { Modal } from './Modal'
-
-export default {
+const meta = {
   title: 'Components/Modal',
   component: Modal,
   parameters: {
@@ -19,45 +17,55 @@ export default {
     },
   },
   decorators: [
-    (StoryFn) => (
+    (StoryEl) => (
       <>
         <div id="modal" />
-        <StoryFn />
+        <StoryEl />
       </>
     ),
   ],
-} as Meta
+  args: {
+    isOpen: false,
+    /*
+    The following line emulates the event handler that would be passed to the component
+    Read more about the `fn` utility function at
+    https://storybook.js.org/docs/essentials/actions#via-storybooktest-fn-spy-function
+    */
+    onClose: fn(),
+  },
+  render: () => {
+    const [isOpen, setIsOpen] = useState(false)
+    const openModal = () => setIsOpen(true)
+    const closeModal = () => setIsOpen(false)
 
-const Template: Story = () => {
-  const [isOpen, setIsOpen] = useState(false)
-  const openModal = () => setIsOpen(true)
-  const closeModal = () => setIsOpen(false)
+    useEffect(() => {
+      setIsOpen(true)
+    }, [])
 
-  useEffect(() => {
-    setIsOpen(true)
-  }, [])
+    return (
+      <>
+        <Body>Press ESC to close modal or click on the close icon!</Body>
+        <Button onClick={openModal}>Open modal</Button>
+        <Modal
+          isOpen={isOpen}
+          onClose={() => {
+            closeModal()
+          }}
+        >
+          <Body style={{ padding: '1.5rem' }}>Some content here</Body>
+        </Modal>
+      </>
+    )
+  },
+} satisfies Meta<typeof Modal>
 
-  return (
-    <>
-      <Body>Press ESC to close modal or click on the close icon!</Body>
-      <Button onClick={openModal}>Open modal</Button>
-      <Modal
-        isOpen={isOpen}
-        onClose={() => {
-          closeModal()
-        }}
-      >
-        <Body style={{ padding: '1.5rem' }}>Some content here</Body>
-      </Modal>
-    </>
-  )
-}
+export default meta
+type Story = StoryObj<typeof meta>
 
-export const Desktop = Template.bind({})
+export const Desktop: Story = {}
 
-export const Mobile = Template.bind({})
-Mobile.parameters = {
-  viewport: {
-    defaultViewport: 'iphonex',
+export const Mobile: Story = {
+  globals: {
+    viewport: { value: 'iphonex', isRotated: false },
   },
 }

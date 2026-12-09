@@ -1,37 +1,57 @@
-import { ComponentStory, ComponentMeta } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { Input } from './Input'
+import { Input } from '@droppy-ui/design-system'
+import { fn } from 'storybook/test'
 
-export default {
+const meta = {
   title: 'Components/Form/Input',
   component: Input,
+  args: {
+    onChange: fn(),
+  },
   parameters: {
     design: {
       type: 'figma',
       url: 'https://www.figma.com/file/3Q1HTCalD0lJnNvcMoEw1x/Mealdrop?type=design&node-id=1126-3572&mode=design&t=zmyrZnTzOLfLqBwr-4',
     },
   },
-} as ComponentMeta<typeof Input>
+} satisfies Meta<typeof Input>
 
-const Template: ComponentStory<typeof Input> = (args) => <Input {...args} />
+export default meta
+type Story = StoryObj<typeof meta>
 
-export const Default = Template.bind({})
-Default.args = {
-  'aria-label': 'input',
+export const Default: Story = {
+  args: {
+    'aria-label': 'input',
+  },
 }
-export const WithLabel = Template.bind({})
-WithLabel.args = {
-  id: 'input',
-  label: 'Input field',
+
+export const WithLabel: Story = {
+  args: {
+    id: 'input',
+    label: 'Input field',
+  },
 }
-export const WithHint = Template.bind({})
-WithHint.args = {
-  ...WithLabel.args,
-  placeholder: 'This is a hint',
+
+export const WithHint: Story = {
+  args: {
+    ...WithLabel.args,
+    placeholder: 'This is a hint',
+  },
 }
-export const Filled = Template.bind({})
-Filled.args = {
-  ...WithLabel.args,
-  value: 'Already filled text',
-  onChange: () => {},
+
+export const Filled: Story = {
+  args: {
+    ...WithLabel.args,
+    value: 'Already filled text',
+  },
+}
+
+export const ErrorValidation: Story = {
+  args: {
+    id: 'input',
+    label: 'Input field',
+    value: 'jane@doecom',
+    error: 'email should be valid',
+  },
 }

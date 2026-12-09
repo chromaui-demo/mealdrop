@@ -1,10 +1,12 @@
-import { StoryObj, Meta } from '@storybook/react'
+import { expect } from 'storybook/test'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { restaurants } from '../../stub/restaurants'
 
 import { RestaurantCard } from './RestaurantCard'
 
 const meta = {
+  title: 'Components/RestaurantCard',
   component: RestaurantCard,
   parameters: {
     design: {
@@ -36,6 +38,9 @@ export const Closed: Story = {
   args: {
     ...Default.args,
     isClosed: true,
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText('This restaurant is closed.')).toBeInTheDocument()
   },
 }
 

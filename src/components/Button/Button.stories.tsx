@@ -1,8 +1,10 @@
-import { StoryObj, Meta } from '@storybook/react'
+import type { StoryObj, Meta } from '@storybook/react-vite'
+import { expect } from 'storybook/test'
 
-import { Button } from './Button'
+import { Button } from '@droppy-ui/design-system'
 
 const meta = {
+  title: 'Components/Button',
   component: Button,
   args: {
     children: 'Button',
@@ -23,6 +25,10 @@ export const Default: Story = {}
 export const Disabled: Story = {
   args: {
     disabled: true,
+  },
+  play: async ({ canvas }) => {
+    const button = await canvas.findByRole('button')
+    await expect(button).toBeDisabled()
   },
 }
 

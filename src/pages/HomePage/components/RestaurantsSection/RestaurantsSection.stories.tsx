@@ -1,36 +1,41 @@
-import { ComponentStory, ComponentMeta } from '@storybook/react'
-import { rest } from 'msw'
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { delay, HttpResponse, http } from 'msw'
 
 import { BASE_URL } from '../../../../api'
-import { restaurants } from '../../../../stub/restaurants'
+import { restaurantsCompleteData } from '../../../../stub/restaurants'
 
 import { RestaurantsSection } from './RestaurantsSection'
 
-export default {
+const meta = {
   title: 'Pages/HomePage/Components/RestaurantsSection',
   component: RestaurantsSection,
-} as ComponentMeta<typeof RestaurantsSection>
+} satisfies Meta<typeof RestaurantsSection>
 
-const Template: ComponentStory<typeof RestaurantsSection> = (args) => (
-  <RestaurantsSection {...args} />
-)
+export default meta
+type Story = StoryObj<typeof meta>
 
-export const Default = Template.bind({})
-Default.args = {
-  title: 'Our favorite picks',
-}
-Default.parameters = {
-  msw: {
-    handlers: [rest.get(BASE_URL, (req, res, ctx) => res(ctx.json(restaurants)))],
+export const Default: Story = {
+  args: {
+    title: 'Our favorite picks',
+  },
+  parameters: {
+    msw: {
+      handlers: [http.get(BASE_URL, () => HttpResponse.json(restaurantsCompleteData))],
+    },
   },
 }
 
-export const Loading = Template.bind({})
-Loading.args = {
-  ...Default.args,
-}
-Loading.parameters = {
-  msw: {
-    handlers: [rest.get(BASE_URL, (req, res, ctx) => res(ctx.delay('infinite')))],
+export const Loading: Story = {
+  args: {
+    ...Default.args,
+  },
+  parameters: {
+    msw: {
+      handlers: [
+        http.get(BASE_URL, async () => {
+          await delay('infinite')
+        }),
+      ],
+    },
   },
 }
